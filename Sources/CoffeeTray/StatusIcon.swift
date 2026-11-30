@@ -17,8 +17,8 @@ enum StatusIcon {
     /// Rasterize at 2x so the icon stays crisp on Retina menu bars.
     private static let scale: CGFloat = 2
 
-    /// Opacity of the idle icon. Slightly below 1 so the gray reads as "soft".
-    private static let idleAlpha: CGFloat = 0.75
+    /// Opacity of the idle icon. Well below 1 so the light gray reads as "soft".
+    private static let idleAlpha: CGFloat = 0.55
 
     private static let activeImage: NSImage = makeImage(grayscale: false)
     private static let idleImage: NSImage = makeImage(grayscale: true)
@@ -40,8 +40,8 @@ enum StatusIcon {
         var image = CIImage(cgImage: cg)
         image = image.applyingFilter("CIColorControls", parameters: [
             kCIInputSaturationKey: 0.0,
-            kCIInputBrightnessKey: 0.05,
-            kCIInputContrastKey: 0.9,
+            kCIInputBrightnessKey: 0.2,
+            kCIInputContrastKey: 0.6,
         ])
         image = image.applyingFilter("CIColorMatrix", parameters: [
             "inputAVector": CIVector(x: 0, y: 0, z: 0, w: idleAlpha),
